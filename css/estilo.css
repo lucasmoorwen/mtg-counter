@@ -1,0 +1,647 @@
+/* =============================================================
+   Contador MTG — estilos (seguem o design_system.md)
+   ============================================================= */
+
+:root {
+  /* Base */
+  --fundo: #101317;
+  --superficie: #1C2128;
+  --superficie-2: #2A313B;
+  --borda: #3A4350;
+  --texto: #E8ECF2;
+  --texto-suave: #A9B2BF;
+  --destaque: #FFD36B;
+  --perigo-texto: #FFB4AB;
+
+  /* Cores dos jogadores (texto branco por cima: AA) */
+  --j-azul: #1F5FC4;
+  --j-vermelho: #B3261E;
+  --j-verde: #1E7A3A;
+  --j-roxo: #6E3AA8;
+  --j-laranja: #AD4700;
+  --j-rosa: #B0175A;
+  --j-turquesa: #0B6B78;
+  --j-grafite: #4A5260;
+  --borda-quadro: rgba(255, 255, 255, .18);
+
+  /* Tipografia */
+  --fonte: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-vida: clamp(3rem, 14vmin, 7rem);
+  --fs-titulo: 1.25rem;
+  --fs-corpo: 1rem;
+  --fs-botao: 1.1rem;
+  --fs-pequeno: 0.875rem;
+
+  /* Espaçamentos */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px;
+
+  /* Bordas */
+  --raio-quadro: 16px;
+  --raio: 12px;
+  --raio-pilula: 999px;
+}
+
+/* Cada elemento com data-cor ganha a variável --cor */
+[data-cor="azul"]     { --cor: var(--j-azul); }
+[data-cor="vermelho"] { --cor: var(--j-vermelho); }
+[data-cor="verde"]    { --cor: var(--j-verde); }
+[data-cor="roxo"]     { --cor: var(--j-roxo); }
+[data-cor="laranja"]  { --cor: var(--j-laranja); }
+[data-cor="rosa"]     { --cor: var(--j-rosa); }
+[data-cor="turquesa"] { --cor: var(--j-turquesa); }
+[data-cor="grafite"]  { --cor: var(--j-grafite); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: var(--fs-corpo);
+  line-height: 1.45;
+}
+
+[hidden] { display: none !important; }
+
+button {
+  font: inherit; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; /* o celular desenhava um quadrado azul onde o dedo tocou */
+}
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* ---------- Telas ---------- */
+.tela {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--e4);
+  padding-bottom: calc(var(--e6) * 5); /* espaço para o rodapé fixo (até 2 botões) */
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  margin-bottom: var(--e4);
+}
+.topo h1 { margin: 0; font-size: 1.5rem; }
+.versao { color: var(--texto-suave); font-size: var(--fs-pequeno); }
+.topo-direita { display: flex; align-items: center; gap: var(--e3); }
+.btn-pequeno { min-height: 44px; padding: 0 var(--e3); font-size: var(--fs-pequeno); }
+
+.cartao {
+  background: var(--superficie);
+  border-radius: var(--raio);
+  padding: var(--e4);
+  margin-bottom: var(--e4);
+}
+
+.secao-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  margin: 0 0 var(--e3);
+  font-size: var(--fs-titulo);
+}
+.passo {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem; height: 1.75rem;
+  border-radius: 50%;
+  background: var(--destaque);
+  color: #101317;
+  font-size: var(--fs-pequeno);
+  font-weight: 800;
+}
+
+.dica { color: var(--texto-suave); font-size: var(--fs-pequeno); margin: 0 0 var(--e3); }
+
+/* ---------- Botões ---------- */
+.btn-neutro {
+  min-height: 48px;
+  padding: 0 var(--e4);
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--superficie-2);
+  font-weight: 700;
+}
+.btn-neutro:hover { background: var(--borda); }
+
+.btn-principal {
+  display: block; /* em bloco: assim o margin: auto do rodapé centraliza */
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--destaque);
+  color: #101317; /* 13,1:1 */
+  font-size: var(--fs-botao);
+  font-weight: 800;
+}
+.btn-principal:hover { filter: brightness(1.08); }
+
+/* ---------- Formatos (cartões de escolha) ---------- */
+.formatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--e2);
+}
+.formato {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 var(--e3);
+  min-height: 72px;
+  padding: var(--e3) var(--e4);
+  border: 2px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie-2);
+  text-align: left;
+}
+.formato-nome { font-weight: 800; font-size: var(--fs-botao); }
+.formato-desc { grid-column: 1; color: var(--texto-suave); font-size: var(--fs-pequeno); }
+.formato-vida {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  line-height: 1.1;
+}
+.formato-vida small { display: block; font-size: .7rem; font-weight: 600; color: var(--texto-suave); }
+.formato[aria-checked="true"] {
+  border-color: var(--destaque);
+  background: #2E2A1C; /* fundo dourado bem escuro: texto continua > 12:1 */
+}
+.formato[aria-checked="true"] .formato-nome::before { content: "✔ "; color: var(--destaque); }
+
+/* ---------- Chips (quantidade) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.chip {
+  min-width: 56px;
+  min-height: 56px;
+  border: 2px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  background: var(--superficie-2);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.chip[aria-checked="true"] {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: #101317;
+}
+
+/* ---------- Lista de jogadores ---------- */
+.jogadores { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
+.jogador {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--e2) var(--e3);
+  padding: var(--e2);
+  border-radius: var(--raio);
+  background: var(--superficie-2);
+  border-left: 8px solid var(--cor);
+}
+.bolinha {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--borda-quadro);
+  background: var(--cor);
+  color: #fff;
+  font-weight: 800;
+}
+.campo-nome {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--e3);
+  border: 2px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+}
+.campo-nome::placeholder { color: var(--texto-suave); font-weight: 400; }
+
+.paleta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  padding: var(--e2) 0 var(--e1);
+}
+.paleta .bolinha { width: 44px; height: 44px; position: relative; }
+.paleta .bolinha[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px var(--destaque); }
+/* inicial de quem já usa a cor (troca ao escolher) */
+.paleta .bolinha .dono { font-size: .8rem; }
+
+/* ---------- Rodapé fixo com o botão Começar ---------- */
+.rodape-config {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  padding: var(--e3) var(--e4) calc(var(--e3) + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--fundo) 75%, transparent);
+}
+.rodape-config > * { max-width: 608px; margin-left: auto; margin-right: auto; }
+.btn-continuar { display: block; width: 100%; margin-top: var(--e2); }
+.resumo { margin: 0 auto var(--e2); text-align: center; color: var(--texto-suave); font-size: var(--fs-pequeno); }
+
+/* ---------- Mesa ----------
+   A tela inteira, sem rolagem. A grade (colunas/linhas) e a casa de
+   cada lugar são definidas pelo app.js conforme o número de jogadores. */
+body[data-tela="mesa"] { overflow: hidden; overscroll-behavior: none; }
+
+#tela-mesa {
+  position: fixed;
+  inset: 0;
+  padding: var(--e1);
+  padding-bottom: calc(var(--e1) + env(safe-area-inset-bottom));
+  background: var(--fundo);
+}
+
+.mesa {
+  display: grid;
+  gap: var(--e1);
+  width: 100%;
+  height: 100%;
+}
+
+/* A casa da grade mede a si mesma (container) para o quadro girado
+   poder trocar largura por altura: 100cqh de largura e 100cqw de altura. */
+.lugar {
+  position: relative;
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+}
+
+.quadro {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100cqw; height: 100cqh;
+  transform: translate(-50%, -50%) rotate(var(--giro, 0deg));
+  container-type: size;
+  border-radius: var(--raio-quadro);
+  border: 2px solid var(--borda-quadro);
+  background: var(--cor);
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+/* giro de 90°: o quadro fica "deitado", então troca as medidas */
+.lugar[data-giro="90"] .quadro,
+.lugar[data-giro="-90"] .quadro { width: 100cqh; height: 100cqw; }
+.lugar[data-giro="90"]  { --giro: 90deg; }
+.lugar[data-giro="-90"] { --giro: -90deg; }
+.lugar[data-giro="180"] { --giro: 180deg; }
+
+.quadro-nome {
+  position: absolute;
+  top: 6cqh; left: 0; right: 0;
+  text-align: center;
+  font-size: clamp(.8rem, 11cqh, 1.4rem);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 18cqw;
+  pointer-events: none;
+}
+
+.quadro-vida {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: min(42cqh, 30cqw);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Botões − e +: cada um ocupa metade do quadro (alvo enorme) */
+.btn-vida {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: min(22cqh, 14cqw);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  padding: 0 6cqw;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-vida[data-passo="-1"] { left: 0; justify-content: flex-start; }
+.btn-vida[data-passo="1"]  { right: 0; justify-content: flex-end; }
+.btn-vida span { opacity: .75; }
+.btn-vida:active, .btn-vida.apertado { background: rgba(0, 0, 0, .18); }
+.btn-vida:focus-visible { outline-offset: -6px; }
+
+/* Mudança recente ("−3"), some depois de 1,5 s */
+.quadro-delta {
+  position: absolute;
+  top: 18cqh; left: 0; right: 0;
+  text-align: center;
+  font-size: clamp(.9rem, 13cqh, 1.6rem);
+  font-weight: 800;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.quadro-delta.visivel { opacity: 1; transition: none; }
+
+/* Derrota: o quadro escurece e explica o motivo (corrigir a vida "revive") */
+.quadro-derrota {
+  text-align: center;
+  font-size: clamp(.75rem, 9cqh, 1.1rem);
+  font-weight: 800;
+  pointer-events: none;
+}
+.quadro.derrotado { background: color-mix(in srgb, var(--cor) 35%, #000); }
+.quadro.derrotado .quadro-vida { opacity: .55; }
+
+/* Botão do menu: um círculo num "canto" entre os quadros (top/left vêm do app.js) */
+.btn-centro {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--fundo);
+  background: var(--superficie-2);
+  font-size: 1.5rem;
+  line-height: 1;
+  z-index: 5;
+  box-shadow: 0 0 0 2px var(--borda);
+}
+.btn-centro:hover { background: var(--borda); }
+
+/* Botão redondo pequeno (fechar painel) */
+.btn-barra {
+  width: 48px; height: 48px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--superficie-2);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.btn-barra:hover { background: var(--borda); }
+
+/* Menu da partida */
+.menu { width: min(420px, calc(100vw - 32px)); }
+.menu-acoes { display: grid; gap: var(--e2); margin-bottom: var(--e3); }
+.btn-menu-item {
+  min-height: 60px;
+  padding: var(--e2) var(--e4);
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--superficie-2);
+  font-size: var(--fs-botao);
+  font-weight: 700;
+  text-align: left;
+}
+.btn-menu-item small { display: block; font-size: var(--fs-pequeno); font-weight: 400; color: var(--texto-suave); }
+.btn-menu-item:hover { background: var(--borda); }
+.btn-menu-item:disabled { opacity: .45; cursor: default; }
+.menu-fechar { width: 100%; }
+
+/* ---------- Diálogo ---------- */
+.dialogo {
+  max-width: min(420px, calc(100vw - 32px));
+  border: 2px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  color: var(--texto);
+  padding: var(--e5);
+}
+.dialogo::backdrop { background: rgba(0, 0, 0, .7); }
+.dialogo h2 { margin: 0 0 var(--e2); font-size: var(--fs-titulo); }
+.dialogo p { margin: 0 0 var(--e5); color: var(--texto-suave); }
+.dialogo-botoes { display: flex; gap: var(--e2); }
+.dialogo-botoes > * { flex: 1; }
+
+/* ---------- Painel de marcadores (girado para o jogador) ---------- */
+.painel {
+  position: fixed;
+  inset: auto;
+  top: 50%; left: 50%;
+  margin: 0;
+  width: 100vw; height: 100dvh;
+  max-width: none; max-height: none;
+  transform: translate(-50%, -50%) rotate(var(--giro, 0deg));
+  border: 0;
+  padding: 0;
+  background: var(--fundo);
+  color: var(--texto);
+}
+.painel[data-giro="90"],
+.painel[data-giro="-90"] { width: 100dvh; height: 100vw; }
+.painel[data-giro="90"]  { --giro: 90deg; }
+.painel[data-giro="-90"] { --giro: -90deg; }
+.painel[data-giro="180"] { --giro: 180deg; }
+.painel::backdrop { background: var(--fundo); }
+
+.painel-conteudo {
+  height: 100%;
+  overflow-y: auto;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--e4);
+}
+#painel-corpo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0 var(--e4);
+  align-items: start;
+}
+.painel-topo {
+  position: sticky;
+  top: calc(-1 * var(--e4));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  margin: calc(-1 * var(--e4)) calc(-1 * var(--e4)) var(--e3);
+  padding: var(--e3) var(--e4);
+  background: var(--cor);
+  color: #fff;
+  z-index: 1;
+}
+.painel-topo h2 { margin: 0; font-size: var(--fs-titulo); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.painel-secao { margin-bottom: var(--e4); }
+.painel-secao h3 { margin: 0 0 var(--e2); font-size: 1rem; }
+.painel-secao .dica { margin-bottom: var(--e2); }
+
+/* Linha de contador: nome · − · valor · + */
+.linha-contador {
+  display: grid;
+  grid-template-columns: 1fr 56px 3.5rem 56px;
+  align-items: center;
+  gap: var(--e2);
+  padding: var(--e2) var(--e3);
+  margin-bottom: var(--e1);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+.linha-contador.perigo { box-shadow: inset 0 0 0 2px var(--perigo-texto); }
+.linha-nome { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linha-nome small { display: block; font-weight: 400; color: var(--texto-suave); font-size: var(--fs-pequeno); white-space: normal; }
+.linha-valor { text-align: center; font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.btn-passo {
+  height: 56px;
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--superficie-2);
+  font-size: 1.5rem;
+  font-weight: 800;
+  user-select: none; -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.btn-passo:hover, .btn-passo.apertado { background: var(--borda); }
+.ponto-cor {
+  display: inline-block;
+  width: .9em; height: .9em;
+  border-radius: 50%;
+  background: var(--cor);
+  border: 2px solid var(--borda-quadro);
+  vertical-align: -.1em;
+  margin-right: var(--e1);
+}
+
+/* Títulos (Monarca, Iniciativa): botão liga/desliga */
+.titulos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); }
+.btn-titulo {
+  min-height: 64px;
+  border: 2px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  font-weight: 700;
+  padding: var(--e2);
+}
+.btn-titulo small { display: block; font-weight: 400; color: var(--texto-suave); font-size: var(--fs-pequeno); }
+.btn-titulo[aria-pressed="true"] { border-color: var(--destaque); background: #2E2A1C; }
+
+/* ---------- Nome (botão) e marcadores no quadro ---------- */
+.quadro-nome {
+  pointer-events: auto;
+  z-index: 2;
+  top: 3cqh;
+  left: 50%; right: auto;
+  transform: translateX(-50%);
+  max-width: 64cqw;
+  min-height: 44px;
+  padding: 0 var(--e3);
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: rgba(0, 0, 0, .22);
+  color: #fff;
+}
+.lugar[data-giro="0"] .quadro-nome,
+.lugar[data-giro="180"] .quadro-nome { left: 4cqw; transform: none; max-width: 40cqw; }
+.quadro-nome::after { content: " ▾"; font-size: .75em; opacity: .8; }
+.quadro-rodape {
+  position: absolute;
+  left: 0; right: 0; bottom: 5cqh;
+  padding: 0 20cqw;
+  text-align: center;
+  pointer-events: none;
+  line-height: 1.25;
+}
+.quadro-rodape .quadro-derrota { position: static; }
+.quadro-marcas {
+  font-size: clamp(.75rem, 9cqh, 1.1rem);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Aviso central (dado planar) ---------- */
+.aviso-central {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--e3) var(--e5);
+  border-radius: var(--raio);
+  border: 2px solid var(--destaque);
+  background: var(--superficie);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+  z-index: 6;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.aviso-central small { display: block; font-size: var(--fs-pequeno); font-weight: 400; color: var(--texto-suave); }
+
+/* ---------- Quem começa ---------- */
+/* d20 de cada jogador por cima do quadro (girado junto com ele) */
+.quadro-sorteio {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: color-mix(in srgb, var(--cor) 35%, #101317); /* opaco: a vida por trás não confunde */
+  font-size: min(40cqh, 26cqw);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  z-index: 3;
+  pointer-events: none;
+}
+.quadro-sorteio small { font-size: clamp(.75rem, 9cqh, 1.1rem); font-weight: 700; margin-top: 4cqh; color: #fff; min-height: 1.2em; }
+.quadro-sorteio .rotulo-d20 { margin: 0 0 3cqh; }
+.quadro-sorteio.fora { opacity: .45; }
+.quadro-sorteio.vencedor { color: var(--destaque); }
+.quadro-sorteio.vencedor small { color: var(--destaque); }
+
+/* Quem começa: contorno dourado no quadro */
+.quadro.inicial { border-color: var(--destaque); box-shadow: inset 0 0 0 3px var(--destaque); }
+
+.escolha-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--e2); }
+.btn-escolha {
+  min-height: 60px;
+  padding: var(--e2) var(--e4);
+  border: 2px solid var(--borda-quadro);
+  border-radius: var(--raio);
+  background: var(--cor);
+  color: #fff;
+  font-size: var(--fs-botao);
+  font-weight: 800;
+  text-align: left;
+}
+.btn-escolha small { display: block; font-weight: 600; font-size: var(--fs-pequeno); }
+
+/* ---------- Tirar dúvidas ---------- */
+a.btn-menu-item { display: block; color: var(--texto); text-decoration: none; }
+.duvidas { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.resumo-regras { margin-bottom: var(--e3); border-radius: var(--raio); background: var(--superficie-2); padding: var(--e2) var(--e3); }
+.resumo-regras summary { min-height: 40px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.resumo-regras ul { margin: var(--e2) 0; padding-left: 1.2em; font-size: var(--fs-pequeno); }
+.resumo-regras li { margin-bottom: var(--e2); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Aviso legal (Política de Conteúdo de Fãs) ---------- */
+.aviso-legal { margin: var(--e4) 0 0; color: var(--texto-suave); font-size: .8rem; line-height: 1.5; text-align: center; }
+.aviso-legal a { color: var(--texto-suave); }

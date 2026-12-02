@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MTG Counter</title>
+  <meta name="description" content="Contador de vida e marcadores para Magic: The Gathering, de 2 a 8 jogadores.">
+  <meta name="theme-color" content="#101317">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="icon" href="icones/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-tela="config">
+
+  <!-- ===================================================== CONFIGURAÇÃO -->
+  <main class="tela" id="tela-config" aria-labelledby="titulo-app">
+    <header class="topo">
+      <h1 id="titulo-app">🃏 MTG Counter</h1>
+      <div class="topo-direita">
+        <button class="btn-neutro btn-pequeno" id="btn-instalar" type="button" hidden>📲 Instalar</button>
+        <span class="versao" id="versao"></span>
+      </div>
+    </header>
+
+    <section class="cartao" aria-labelledby="titulo-formato">
+      <h2 class="secao-titulo" id="titulo-formato"><span class="passo">1</span> Formato</h2>
+      <div class="formatos" role="radiogroup" aria-labelledby="titulo-formato" id="lista-formatos">
+        <!-- preenchido pelo app.js a partir de Partida.FORMATOS -->
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-qtd">
+      <h2 class="secao-titulo" id="titulo-qtd"><span class="passo">2</span> Jogadores</h2>
+      <div class="chips" role="radiogroup" aria-labelledby="titulo-qtd" id="lista-qtd">
+        <!-- 2 a 8, preenchido pelo app.js -->
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-nomes">
+      <h2 class="secao-titulo" id="titulo-nomes"><span class="passo">3</span> Nomes e cores</h2>
+      <p class="dica">Toque na bolinha para trocar a cor. Se a cor já for de outro jogador, os dois trocam.</p>
+      <ol class="jogadores" id="lista-jogadores">
+        <!-- uma linha por jogador, preenchido pelo app.js -->
+      </ol>
+    </section>
+
+    <!-- Aviso exigido pela Política de Conteúdo de Fãs da Wizards -->
+    <p class="aviso-legal">MTG Counter é conteúdo de fã não oficial, permitido pela
+      <a href="https://company.wizards.com/pt-br/legal/fancontentpolicy" target="_blank" rel="noopener">Política de Conteúdo de Fãs</a>.
+      Não é aprovado nem endossado pela Wizards. Partes dos materiais usados são propriedade da Wizards of the Coast. ©Wizards of the Coast LLC.</p>
+
+    <div class="rodape-config">
+      <p class="resumo" id="resumo" aria-live="polite"></p>
+      <button class="btn-principal" id="btn-comecar" type="button">▶ Começar partida</button>
+      <button class="btn-neutro btn-continuar" id="btn-continuar" type="button" hidden>↩ Voltar à partida em andamento</button>
+    </div>
+  </main>
+
+  <!-- ===================================================== MESA -->
+  <!-- O celular fica deitado no meio da mesa; cada quadro gira para o seu jogador. -->
+  <main id="tela-mesa" aria-label="Mesa" hidden>
+    <div class="mesa" id="mesa">
+      <!-- um .lugar por jogador, montado pelo app.js -->
+    </div>
+
+    <!-- Botão do menu: fica num "canto" onde os quadros se encontram (nunca em cima de um nome).
+         A posição é calculada pelo app.js conforme o número de jogadores. -->
+    <button type="button" class="btn-centro" id="btn-menu" aria-label="Menu da partida" aria-haspopup="dialog">☰</button>
+
+    <!-- Aviso grande no centro (resultado do dado planar etc.) -->
+    <div class="aviso-central" id="aviso" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <!-- Painel de marcadores: abre girado para o jogador que tocou no próprio nome -->
+  <dialog class="painel" id="painel" aria-labelledby="painel-titulo">
+    <div class="painel-conteudo">
+      <header class="painel-topo">
+        <h2 id="painel-titulo"></h2>
+        <button type="button" class="btn-barra" id="painel-fechar" aria-label="Fechar o painel">✕</button>
+      </header>
+      <div id="painel-corpo"><!-- montado pelo app.js --></div>
+    </div>
+  </dialog>
+
+  <!-- Quem começa: o vencedor do sorteio escolhe (regra 103.1). Girado para o vencedor. -->
+  <dialog class="painel" id="escolha" aria-labelledby="escolha-titulo">
+    <div class="painel-conteudo">
+      <header class="painel-topo">
+        <h2 id="escolha-titulo"></h2>
+      </header>
+      <p class="dica">Pela regra 103.1, quem vence o sorteio escolhe quem joga primeiro.</p>
+      <div class="escolha-lista" id="escolha-lista"></div>
+    </div>
+  </dialog>
+
+  <!-- Tirar dúvidas: PDFs nos sites oficiais (precisa de internet) + resumo das regras (offline) -->
+  <dialog class="dialogo duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
+    <h2 id="duvidas-titulo">❓ Tirar dúvidas</h2>
+    <p class="dica">Os PDFs abrem nos sites oficiais (precisa de internet). O resumo lá embaixo funciona sem internet.</p>
+    <div class="menu-acoes">
+      <a class="btn-menu-item" href="https://media.wizards.com/2014/docs/PT_M15_QckStrtBklt_LR_Crop.pdf" target="_blank" rel="noopener">📘 Regras básicas<small>Livreto de Início Rápido, em português (simples) · Wizards</small></a>
+      <a class="btn-menu-item" href="https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.pdf" target="_blank" rel="noopener">📕 Regras abrangentes 2026<small>oficial, em inglês, válida desde 6/11/2026 (completa) · Wizards</small></a>
+      <a class="btn-menu-item" href="https://github.com/ALSchwalm/magic-rules-enhancer/releases/download/20240917-1.0/MagicCompRules20240917+1.0.pdf" target="_blank" rel="noopener">📗 Regras abrangentes aprimoradas<small>versão de 2024 com links entre as regras · magic-rules-enhancer</small></a>
+      <a class="btn-menu-item" href="https://magic.wizards.com/en/rules" target="_blank" rel="noopener">🌐 Página de regras da Wizards<small>sempre a versão mais nova das regras</small></a>
+    </div>
+    <details class="resumo-regras">
+      <summary>Resumo rápido das regras que o app usa</summary>
+      <ul>
+        <li><strong>Vida inicial:</strong> 20 (103.4) · Commander 40 (903.7) · Brawl 25 com 2 jogadores, 30 com mais (903.12f).</li>
+        <li><strong>Derrota:</strong> vida 0 ou menos (104.3b) · 10 de veneno (104.3d) · 21 de dano de combate do <em>mesmo</em> comandante (903.10a; não vale no Brawl, 903.12h).</li>
+        <li><strong>Imposto de comandante:</strong> +2 de mana para cada vez que ele já foi conjurado da zona de comando (903.8).</li>
+        <li><strong>Quem começa:</strong> o vencedor do sorteio escolhe (103.1). Com 2 jogadores, quem começa não compra no 1º turno (103.8a).</li>
+        <li><strong>Mulligan:</strong> no multijogador e no Brawl, o 1º mulligan é grátis (103.5c).</li>
+      </ul>
+    </details>
+    <button type="button" class="btn-neutro menu-fechar" id="duvidas-fechar">Fechar</button>
+  </dialog>
+
+  <!-- Menu da partida (aberto pelo botão ☰ do meio da mesa) -->
+  <dialog class="dialogo menu" id="menu" aria-labelledby="menu-titulo">
+    <h2 id="menu-titulo">Partida</h2>
+    <div class="menu-acoes">
+      <button type="button" class="btn-menu-item" id="btn-sortear">🎲 Quem começa<small>cada um rola um d20</small></button>
+      <button type="button" class="btn-menu-item" id="btn-duvidas">❓ Tirar dúvidas<small>regras básicas e completas</small></button>
+      <button type="button" class="btn-menu-item" id="btn-desfazer" disabled>↶ Desfazer<small>volta a última mudança</small></button>
+      <button type="button" class="btn-menu-item" id="btn-planar" hidden>🌀 Dado planar<small>Planeswalk · Caos · em branco</small></button>
+      <button type="button" class="btn-menu-item" id="btn-reiniciar">↺ Reiniciar<small>mesmos jogadores, vida inicial</small></button>
+      <button type="button" class="btn-menu-item" id="btn-voltar">⚙ Configuração<small>a partida continua salva</small></button>
+    </div>
+    <button type="button" class="btn-neutro menu-fechar" id="menu-fechar">Fechar</button>
+  </dialog>
+
+  <!-- Diálogo de confirmação (reiniciar etc.) -->
+  <dialog class="dialogo" id="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+    <h2 id="dialogo-titulo"></h2>
+    <p id="dialogo-texto"></p>
+    <div class="dialogo-botoes">
+      <button type="button" class="btn-neutro" data-resposta="nao">Cancelar</button>
+      <button type="button" class="btn-principal" data-resposta="sim">Confirmar</button>
+    </div>
+  </dialog>
+
+  <script src="js/partida.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fundo da mesa. Cobre tudo: serve também como ícone "maskable" (Android recorta). -->
+  <rect width="512" height="512" fill="#101317"/>
+  <!-- Quatro quadros de jogador (cores do design system), dentro da zona segura:
+       os cantos ficam a ~195px do centro (o limite do recorte é 204px). -->
+  <g stroke="#FFFFFF" stroke-opacity=".25" stroke-width="6">
+    <rect x="118" y="118" width="134" height="134" rx="26" fill="#B3261E"/>
+    <rect x="260" y="118" width="134" height="134" rx="26" fill="#1E7A3A"/>
+    <rect x="118" y="260" width="134" height="134" rx="26" fill="#1F5FC4"/>
+    <rect x="260" y="260" width="134" height="134" rx="26" fill="#6E3AA8"/>
+  </g>
+  <!-- números de vida -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="58" fill="#FFFFFF" text-anchor="middle">
+    <text x="185" y="206">40</text>
+    <text x="327" y="206">38</text>
+    <text x="185" y="348">40</text>
+    <text x="327" y="348">21</text>
+  </g>
+  <!-- botão do meio, em dourado (cor de destaque) -->
+  <circle cx="256" cy="256" r="40" fill="#FFD36B" stroke="#101317" stroke-width="10"/>
+  <g stroke="#101317" stroke-width="7" stroke-linecap="round">
+    <line x1="240" y1="243" x2="272" y2="243"/>
+    <line x1="240" y1="256" x2="272" y2="256"/>
+    <line x1="240" y1="269" x2="272" y2="269"/>
+  </g>
+</svg>
